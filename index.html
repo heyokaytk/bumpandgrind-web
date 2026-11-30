@@ -1526,7 +1526,7 @@ src="https://www.facebook.com/tr?id=1478717332720361&ev=PageView&noscript=1"
       var passLeft = Math.max(s.passes - s.sold, 0), left = Math.max(s.capacity - s.sold, 0);
       var pass = '<a href="/seasonpass">2027 Season Pass</a>';
       line.innerHTML = left === 0 ? 'Sold out. Thank you!'
-        : passLeft > 0 ? 'First 50 tickets get a free ' + pass + '. <b>' + passLeft + ' left.</b> No door sales.'
+        : passLeft > 0 ? 'First ' + s.passes + ' tickets get a free ' + pass + '. <b>' + passLeft + ' left.</b> No door sales.'
         : '<b>Only ' + left + (left === 1 ? ' ticket' : ' tickets') + ' left.</b> No door sales.';
     }
     var chip = document.getElementById('daysPill');
