@@ -21,8 +21,8 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '1478717332720361');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1478717332720361&ev=PageView&noscript=1"
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 
@@ -750,6 +750,8 @@ src="https://www.facebook.com/tr?id=1478717332720361&ev=PageView&noscript=1"
     border: none;
     cursor: pointer;
     padding: 4px;
+    align-items: center;
+    min-width: 44px; min-height: 44px; margin: -10px -6px; /* 44px tap target, icon stays put */
     position: relative;
     z-index: 300;
   }
@@ -818,7 +820,7 @@ src="https://www.facebook.com/tr?id=1478717332720361&ev=PageView&noscript=1"
 <!-- NAV -->
 <nav>
   <a href="#" class="footer-logo-link nav-logo-link logo-hover" aria-label="Bump & Grind, back to top"><img class="nav-logo" src="IMAGES/logo-nav.png" width="114" height="120" alt=""></a>
-  <div class="nav-links">
+  <div class="nav-links" id="navLinks">
     <a href="#events">Events</a>
     <a href="/nye/">NYE Tickets</a>
     <a href="#mixes">Mixes</a>
@@ -827,7 +829,7 @@ src="https://www.facebook.com/tr?id=1478717332720361&ev=PageView&noscript=1"
     <a href="#memories">Memories</a>
     <a href="#events" class="nav-cta" id="navCta" data-ticket data-soon-label="See events" data-live-label="Get tickets now">See events</a>
   </div>
-  <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+  <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
     <span></span><span></span><span></span>
   </button>
   <div class="nav-social">
@@ -1489,8 +1491,8 @@ src="https://www.facebook.com/tr?id=1478717332720361&ev=PageView&noscript=1"
     var burger = document.getElementById('navBurger');
     var nav = document.querySelector('nav');
     var links = document.querySelector('.nav-links');
-    function openMenu() { nav.classList.add('nav-open'); burger.classList.add('open'); burger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
-    function closeMenu() { nav.classList.remove('nav-open'); burger.classList.remove('open'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+    function openMenu() { nav.classList.add('nav-open'); burger.classList.add('open'); burger.setAttribute('aria-expanded','true'); burger.setAttribute('aria-label','Close menu'); document.body.style.overflow='hidden'; }
+    function closeMenu() { nav.classList.remove('nav-open'); burger.classList.remove('open'); burger.setAttribute('aria-expanded','false'); burger.setAttribute('aria-label','Open menu'); document.body.style.overflow=''; }
     burger.addEventListener('click', function() { nav.classList.contains('nav-open') ? closeMenu() : openMenu(); });
     links.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', closeMenu); });
     document.addEventListener('keydown', function(event) {
