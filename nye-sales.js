@@ -1,8 +1,7 @@
 // NYE ticket count: update `sold` as tickets sell.
 // Read by every [data-meter] bar (homepage events row, /nye/, /seasonpass)
 // and the homepage hero line.
-// `passes`: season passes given away. Capped at 30 on Dec 8 2026 (sold out).
-window.NYE_SALES = { sold: 30, capacity: 100, passes: 30 };
+window.NYE_SALES = { sold: 26, capacity: 100, passes: 50 };
 
 // Sales meters. While season passes remain (first `passes` sold), they count those
 // down; after that they count tickets left of 100.
@@ -16,8 +15,7 @@ window.NYE_SALES = { sold: 30, capacity: 100, passes: 30 };
     var text = left === 0 ? 'Sold out'
       : passPhase ? 'of ' + s.passes + ' free season passes left'
       : (left === 1 ? 'ticket left' : 'tickets left');
-    var sub = passPhase ? 'First ' + s.passes + ' buyers only'
-      : left === 0 ? 'No door sales' : 'Season passes sold out. No door sales';
+    var sub = passPhase ? 'First ' + s.passes + ' buyers only' : 'No door sales';
     document.querySelectorAll('[data-meter]').forEach(function (m) {
       m.querySelector('[data-meter-left]').textContent = left === 0 ? '' : left;
       m.querySelector('[data-meter-text]').textContent = text;
