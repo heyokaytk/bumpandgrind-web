@@ -864,7 +864,7 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
       <a class="pill hero-event-link" id="countdownPill" href="/nye/" hidden></a>
       <span class="pill" id="daysPill" data-label="to NYE" hidden></span>
     </div>
-    <p class="hero-urgency" id="heroUrgency">First 50 tickets get a free <a href="/seasonpass">2027 Season Pass</a>. 100 tickets only. No door sales.</p>
+    <p class="hero-urgency" id="heroUrgency"><a href="/seasonpass">2027 Season Passes</a> are sold out. 100 tickets only. No door sales.</p>
   </div>
 </section>
 
@@ -1529,7 +1529,7 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
       var pass = '<a href="/seasonpass">2027 Season Pass</a>';
       line.innerHTML = left === 0 ? 'Sold out. Thank you!'
         : passLeft > 0 ? 'First ' + s.passes + ' tickets get a free ' + pass + '. <b>' + passLeft + ' left.</b> No door sales.'
-        : '<b>Only ' + left + (left === 1 ? ' ticket' : ' tickets') + ' left.</b> No door sales.';
+        : '<a href="/seasonpass">Season passes</a> are sold out. <b>Only ' + left + (left === 1 ? ' ticket' : ' tickets') + ' left.</b> No door sales.';
     }
     var chip = document.getElementById('daysPill');
     if (chip && NEXT_EVENT.date) {
