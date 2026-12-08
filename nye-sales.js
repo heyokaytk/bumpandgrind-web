@@ -1,7 +1,8 @@
 // NYE ticket count: update `sold` as tickets sell.
 // Read by every [data-meter] bar (homepage events row, /nye/, /seasonpass)
 // and the homepage hero line.
-window.NYE_SALES = { sold: 26, capacity: 100, passes: 50 };
+// passEnds: last day to get a season pass (shown on meters + homepage hero).
+window.NYE_SALES = { sold: 30, capacity: 100, passes: 50, passEnds: 'Dec 15' };
 
 // Sales meters. While season passes remain (first `passes` sold), they count those
 // down; after that they count tickets left of 100.
@@ -15,7 +16,7 @@ window.NYE_SALES = { sold: 26, capacity: 100, passes: 50 };
     var text = left === 0 ? 'Sold out'
       : passPhase ? 'of ' + s.passes + ' free season passes left'
       : (left === 1 ? 'ticket left' : 'tickets left');
-    var sub = passPhase ? 'First ' + s.passes + ' buyers only' : 'No door sales';
+    var sub = passPhase ? (s.passEnds ? 'Last week. Ends ' + s.passEnds : 'First ' + s.passes + ' buyers only') : 'No door sales';
     document.querySelectorAll('[data-meter]').forEach(function (m) {
       m.querySelector('[data-meter-left]').textContent = left === 0 ? '' : left;
       m.querySelector('[data-meter-text]').textContent = text;
