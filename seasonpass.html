@@ -146,12 +146,34 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
     animation: fadeUp 0.7s ease forwards 0.4s;
   }
 
-  .card-hero img {
-    width: clamp(260px, 55vw, 420px);
-    height: auto;
+  .pass-flip {
     display: block;
+    width: clamp(220px, 58vw, 320px);
+    aspect-ratio: 697 / 1295;
     margin: 0 auto;
+    padding: 0; border: 0; background: none;
+    cursor: pointer;
+    perspective: 1400px;
+    -webkit-tap-highlight-color: transparent;
     animation: float 6s ease-in-out infinite, floatShadow 6s ease-in-out infinite;
+  }
+  .pass-flip:focus-visible { outline: 2px solid var(--blush); outline-offset: 8px; border-radius: var(--radius-card); }
+  .pass-flip-inner {
+    position: relative; display: block; width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(.2,.7,.2,1);
+  }
+  .pass-flip[aria-pressed="true"] .pass-flip-inner { transform: rotateY(180deg); }
+  .pass-face {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    border-radius: 2.9% / 1.56%;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  }
+  .pass-back { transform: rotateY(180deg); }
+  .flip-hint {
+    margin-top: 18px;
+    font-family: var(--body); font-weight: 300; font-size: 13px;
+    letter-spacing: 0.04em; color: rgba(255,255,255,0.5);
   }
 
   @keyframes float {
@@ -301,6 +323,13 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
 
   .footer-link:hover { color: var(--blush); }
 
+  .nye-link {
+    display: block; width: fit-content; margin: 20px auto 0;
+    font-family: var(--sans); font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s;
+  }
+  .nye-link:hover { color: var(--blush); }
+
   @media (max-width: 480px) {
     .page { padding: 48px 20px 120px; }
   }
@@ -326,7 +355,13 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
   <h1 class="headline">ONE PASS.<br><em>EVERY PARTY.</em></h1>
 
   <div class="card-hero">
-    <img src="IMAGES/vipcards.webp" alt="B&amp;G 2027 Season Pass card" width="719" height="730">
+    <button class="pass-flip" type="button" aria-pressed="false" aria-label="Flip the 2027 Season Pass card to see the back">
+      <span class="pass-flip-inner">
+        <img class="pass-face" src="/IMAGES/seasonpass-2027-front.jpg" alt="Front of the Bump &amp; Grind 2027 Season Pass: One pass. Every party." width="697" height="1295" fetchpriority="high">
+        <img class="pass-face pass-back" src="/IMAGES/seasonpass-2027-back.jpg" alt="Back of the 2027 Season Pass: free entry to every Bump &amp; Grind event in 2027, plus one at bigger events like The Marquee. Valid Jan 1 to Dec 31, 2027. Limited run, only 50 made." width="697" height="1295" loading="lazy">
+      </span>
+    </button>
+    <p class="flip-hint" aria-hidden="true">Tap the card to flip it</p>
   </div>
 
   <p class="intro">Free entry to every Bump &amp; Grind event in 2027. It comes free with a NYE ticket, and this is the last week to get one. When they're gone, that's it.</p>
@@ -349,7 +384,7 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
       </li>
       <li>
         <span class="perk-label">BONUS GIVEAWAY ENTRIES</span>
-        <span class="perk-desc">Pass holders get extra entries into a big giveaway we're announcing soon. Think new TV.</span>
+        <span class="perk-desc">Pass holders get extra entries into a surprise giveaway we're announcing soon.</span>
       </li>
     </ul>
   </div>
@@ -370,12 +405,21 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
 
   <div class="widget-wrap" style="text-align:center">
     <a class="btn" href="https://bump-grind-r-b-party.bloomtickets.ca/event/4303?track=E9-QHB-pOD0">Get NYE tickets</a>
-    <p style="margin-top:16px"><a class="footer-link" href="/nye/">About the NYE party →</a></p>
+    <a class="nye-link" href="/nye/">About the NYE party →</a>
   </div>
 
   <a href="https://www.bumpandgrindhfx.com" class="footer-link">← bumpandgrindhfx.com</a>
 </div>
 
 <script src="/nye-sales.js"></script>
+<script>
+  document.querySelectorAll('.pass-flip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on);
+      b.setAttribute('aria-label', 'Flip the 2027 Season Pass card to see the ' + (on ? 'front' : 'back'));
+    });
+  });
+</script>
 </body>
 </html>
