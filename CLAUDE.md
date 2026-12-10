@@ -9,7 +9,7 @@ Repo: heyokaytk/bumpandgrind-web (GitHub)
 Hosting: GitHub Pages (`CNAME` file sets custom domain), fronted by Cloudflare DNS/proxy — same pattern as Golden Service.
 Ticketing: Showpass / Bloom Tickets. Newsletter: Beehiiv, but the on-page signup form posts to a Cloudflare Worker, not directly to Beehiiv.
 Analytics: Meta Pixel (in the HTML) plus Cloudflare Web Analytics via automatic setup. Cloudflare injects its beacon at the edge, so it is not in the source. Do not flag missing analytics.
-NYE ticket count: `nye-sales.js` (`sold`) drives both the /nye/ meter and the homepage hero line. Update it there only.
+NYE ticket count: `nye-sales.js` (`sold`) drives both the /nye/ meter and the homepage hero line. Update it there, then set the `?v=` on its `<script>` tag in `index.html`, `nye/index.html` and `seasonpass.html` to the new `sold` number (browsers cache the JS for 4 hours, so without the bump visitors see the old count).
 Newsletter web versions: `/newsletter/` is generated from `_newsletter-src/issues.json` by `python3 _newsletter-src/build.py` (also refreshes the homepage "recent issue" link and sitemap between NEWSLETTER markers). Post issues one week after sending; no early-access ticket links.
 Rewind: the same build turns every R&B Rewind and On This Day section into its own page at `/rewind/<slug>/`, plus `/rewind/`, the homepage Rewind strip (between REWIND markers) and the sitemap. Give On This Day sections a `web_title` (e.g. `Alicia Keys, <i>Here</i> (2016)`) so the page isn't titled by date. Cards use `.rw-feature` / `.rw-row` from `styles.css`.
 
