@@ -2,7 +2,7 @@
 // Read by every [data-meter] bar (homepage events row, /nye/, /seasonpass)
 // and the homepage hero line.
 // passEnds: last day to get a season pass (shown on meters + homepage hero).
-window.NYE_SALES = { sold: 30, capacity: 100, passes: 50, passEnds: 'Dec 15' };
+window.NYE_SALES = { sold: 32, capacity: 100, passes: 50, passEnds: 'Dec 15' };
 
 // Sales meters. While season passes remain (first `passes` sold), they count those
 // down; after that they count tickets left of 100.
