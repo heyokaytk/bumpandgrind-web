@@ -3,7 +3,8 @@
 // and the homepage hero line.
 // passEnds: last day to get a season pass (shown on meters + homepage hero).
 // Season passes closed Dec 15 at 34 sold: passes = 34 ends the pass phase.
-window.NYE_SALES = { sold: 34, capacity: 100, passes: 34, passEnds: '' };
+// showCount: false hides the tickets-left meters; hero says GA is on sale instead.
+window.NYE_SALES = { sold: 34, capacity: 100, passes: 34, passEnds: '', showCount: false };
 
 // Sales meters. While season passes remain (first `passes` sold), they count those
 // down; after that they count tickets left of 100.
@@ -11,6 +12,7 @@ window.NYE_SALES = { sold: 34, capacity: 100, passes: 34, passEnds: '' };
   function render() {
     var s = window.NYE_SALES, sold = s.sold;
     var passPhase = sold < s.passes;
+    if (!passPhase && s.showCount === false && sold < s.capacity) return;
     var total = passPhase ? s.passes : s.capacity;
     var left = Math.max(total - sold, 0);
     var pct = Math.min(sold / total * 100, 100);
