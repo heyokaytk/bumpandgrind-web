@@ -493,6 +493,21 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
   .ev-note a { color: var(--blush-deep-text); text-decoration: underline; text-underline-offset: 3px; }
   .ev-note a:hover { color: var(--dark); }
 
+  /* ── GRAND PRIZE (NYE contest, Dec 2026) ── */
+  #prize-section { background: var(--dark); color: var(--off-white); }
+  #prize-section .eyebrow { color: var(--blush); }
+  #prize-section .section-title { color: var(--off-white); }
+  .prize-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .prize-lede { font-family: var(--body); font-weight: 300; font-size: clamp(17px, 2vw, 19px); line-height: 1.6; }
+  .prize-lede strong { font-weight: 600; color: var(--blush); }
+  .prize-steps { list-style: none; margin: 22px 0 0; padding: 0; font-family: var(--body); font-weight: 300; font-size: 17px; line-height: 1.55; }
+  .prize-steps li { padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.14); }
+  .prize-steps b { font-family: var(--sans); font-weight: 400; font-size: 20px; letter-spacing: 0.04em; color: var(--blush); display: block; }
+  .prize-steps a { color: var(--off-white); text-underline-offset: 3px; }
+  .prize-logo { width: 100%; height: auto; border-radius: var(--radius-card); display: block; }
+  .prize-fine { font-family: var(--body); font-weight: 300; font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 26px; line-height: 1.5; max-width: 560px; }
+  @media (max-width: 880px) { .prize-grid { grid-template-columns: 1fr; } .prize-art { order: -1; max-width: 520px; } }
+
   /* ── MIXES ── */
   #mixes-section { background: var(--blush-light); }
   .mix-list { margin-top: 8px; }
@@ -959,6 +974,31 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
   </div>
 </section>
 
+<!-- GRAND PRIZE (remove after the Dec 30 draw) -->
+<section id="prize-section" class="on-dark">
+  <div id="prize" class="shell">
+    <div class="prize-grid">
+      <div>
+        <p class="eyebrow reveal">B&amp;G Grand Prize · Draw Wed Dec 30</p>
+        <h2 class="section-title reveal">Win $200 to R&amp;B Kitchen and Bud the Spud.</h2>
+        <p class="prize-lede reveal">We teamed up with R&amp;B Kitchen and Bud the Spud for their new spot at 226 Broad Street in West Bedford. Prize #1 is a <strong>$200 gift certificate</strong>, and we're adding to the prize every week until the draw.</p>
+        <ul class="prize-steps reveal">
+          <li><b>Got an NYE ticket?</b>You're in automatically with 5x the entries.</li>
+          <li><b>No ticket yet?</b>Follow <a href="https://www.instagram.com/bumpandgrindhfx" target="_blank" rel="noopener">@bumpandgrindhfx</a>, <a href="https://www.instagram.com/rnbkitchen902" target="_blank" rel="noopener">@rnbkitchen902</a> and <a href="https://www.instagram.com/budthespudhfx/" target="_blank" rel="noopener">@budthespudhfx</a>, like our contest post and tag a friend.</li>
+        </ul>
+        <div class="actions reveal">
+          <a class="btn" href="https://bump-grind-r-b-party.bloomtickets.ca/event/4303?track=E9-QHB-pOD0">Get NYE tickets</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/bumpandgrindhfx" target="_blank" rel="noopener">Enter on Instagram</a>
+        </div>
+        <p class="prize-fine">No purchase necessary. Open to Nova Scotia residents 19+. One Instagram entry per person. Winner drawn at random on December 30, 2026 and must answer a skill-testing question. Odds depend on the number of entries. Not sponsored by or associated with Instagram.</p>
+      </div>
+      <div class="prize-art reveal">
+        <img class="prize-logo" src="/IMAGES/rnbkitchen-budthespud.jpg" alt="R&amp;B Kitchen and Bud the Spud" width="1206" height="326" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- MIXES -->
 <section id="mixes-section">
   <div id="mixes" class="shell">
@@ -1225,7 +1265,7 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
   </div>
 </footer>
 
-<script src="/nye-sales.js?v=34"></script>
+<script src="/nye-sales.js?v=34c"></script>
 <script>
   function getCookie(name) {
     const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
