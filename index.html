@@ -1265,7 +1265,7 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
   </div>
 </footer>
 
-<script src="/nye-sales.js?v=34c"></script>
+<script src="/nye-sales.js?v=34d"></script>
 <script>
   function getCookie(name) {
     const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
@@ -1570,6 +1570,7 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
       line.innerHTML = left === 0 ? 'Sold out. Thank you!'
         : passLeft > 0 ? (s.passEnds ? 'Last week to get a free ' + pass + ' with your NYE ticket. <b>' + passLeft + ' left, ends ' + s.passEnds + '.</b>'
                                      : 'First ' + s.passes + ' tickets get a free ' + pass + '. <b>' + passLeft + ' left.</b> No door sales.')
+        : s.showCount === false ? '<b>General admission tickets on sale now.</b> No door sales.'
         : '<b>Only ' + left + (left === 1 ? ' ticket' : ' tickets') + ' left.</b> No door sales.';
     }
     var chip = document.getElementById('daysPill');
