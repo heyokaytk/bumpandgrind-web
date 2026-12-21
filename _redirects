@@ -1,0 +1,8 @@
+# Cloudflare Pages: send internal working files to the homepage instead of serving them.
+# They stay in the repo for the website agent. Redirects win over files that exist.
+/AUDIT.md / 302
+/CLAUDE.md / 302
+/.gitignore / 302
+/.impeccable/* / 302
+/_newsletter-src/* / 302
+/docs/* / 302
