@@ -507,6 +507,9 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
   .prize-steps strong { font-weight: 600; }
   .prize-steps + .prize-steps { margin-top: 28px; }
   .prize-logo { width: 100%; height: auto; border-radius: var(--radius-card); display: block; }
+  .prize-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .prize-pics img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); display: block; }
+  .prize-pics .prize-tv { object-fit: contain; background: var(--white); padding: 8px; }
   .prize-fine { font-family: var(--body); font-weight: 300; font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 26px; line-height: 1.5; max-width: 560px; }
   @media (max-width: 880px) { .prize-grid { grid-template-columns: 1fr; } .prize-art { order: -1; max-width: 520px; } }
 
@@ -1000,6 +1003,10 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
       </div>
       <div class="prize-art reveal">
         <img class="prize-logo" src="/IMAGES/rnbkitchen-budthespud.jpg" alt="R&amp;B Kitchen and Bud the Spud" width="1206" height="326" loading="lazy">
+        <div class="prize-pics">
+          <img src="/IMAGES/prize-7virtues.jpg" alt="The 7 Virtues perfumes and gift set" width="720" height="900" loading="lazy">
+          <img class="prize-tv" src="/IMAGES/prize-roku-tv.jpg" alt="40-inch Roku TV with remote" width="500" height="500" loading="lazy">
+        </div>
       </div>
     </div>
   </div>
