@@ -27,6 +27,36 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.bumpandgrindhfx.com/newsletter/tamia-so-into-you-colors-eugene-record-chi-lites/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/newsletter/jamie-foxx-unpredictable-leon-thomas-trophy/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/newsletter/beyonce-surprise-album-turns-13-erykah-badu-tiny-desk/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/newsletter/dangelo-kamikazi-gta-redbone-turns-10/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/newsletter/mary-j-blige-my-life-turns-32-starboy-turns-10/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/newsletter/bruno-mars-24k-magic-turns-10-snoh-aalegra/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.bumpandgrindhfx.com/newsletter/b2k-eclipse-silk-sonic-turns-5/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
@@ -52,6 +82,66 @@
     <loc>https://www.bumpandgrindhfx.com/rewind/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/rewind/eugene-record-of-the-chi-lites-born-1940/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/rewind/tamia-so-into-you-1998/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/rewind/keyshia-cole-a-different-me-2008/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/rewind/jamie-foxx-unpredictable-2005/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/rewind/sza-sos-2022/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/rewind/beyonce-beyonce-2013/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/rewind/alicia-keys-the-diary-of-alicia-keys-2003/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/rewind/childish-gambino-awaken-my-love-2016/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/rewind/mary-j-blige-my-life-1994/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/rewind/the-weeknd-starboy-2016/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/rewind/bruno-mars-24k-magic-2016/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.bumpandgrindhfx.com/rewind/beyonce-i-am-sasha-fierce-2008/</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.bumpandgrindhfx.com/rewind/silk-sonic-smokin-out-the-window-2021/</loc>
