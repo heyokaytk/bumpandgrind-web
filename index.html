@@ -93,7 +93,7 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
     "name": "Bump & Grind Presents: R&B Valentine's at The Marquee",
     "description": "Bump & Grind's Valentine's edition: an R&B night of throwbacks, slow jams and sing-alongs at The Marquee in Halifax, dancing into Valentine's Day at midnight. Special guest announced soon. 19+.",
     "url": "https://www.bumpandgrindhfx.com/valentines/",
-    "image": "https://www.bumpandgrindhfx.com/IMAGES/BUMPANDGRIND-HERO-TOP.jpg",
+    "image": "https://www.bumpandgrindhfx.com/IMAGES/FEB13-VALENTINES-MARQUEE-HERO-FLYER.jpg",
     "startDate": "2027-02-13T21:00:00-04:00",
     "endDate": "2027-02-14T01:00:00-04:00",
     "eventStatus": "https://schema.org/EventScheduled",
@@ -927,16 +927,30 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
 
     <div class="hero-flyer" id="heroFlyer">
       <a class="hero-slide is-active" href="https://bump-grind-r-b-party.bloomtickets.ca/event/4303?track=E9-QHB-pOD0" data-ticket
-         data-cta-label="Get tickets now" data-venue="Lot Six · 1685 Argyle St · Halifax">
+         data-cta-label="Get tickets now" data-venue="Lot Six · 1685 Argyle St · Halifax" data-page="/nye/"
+         data-ends="2027-01-01T02:00:00-04:00">
         <img src="IMAGES/DEC31-NYE-LOTSIX-HERO-FLYER.jpg" width="1672" height="941" fetchpriority="high" loading="eager"
              alt="Bump & Grind presents: NYE 26 at Lot Six, 1685 Argyle Street, Thursday December 31">
       </a>
+      <a class="hero-slide" href="https://bump-grind-r-b-party.bloomtickets.ca/event/6094"
+         data-cta-label="Get tickets" data-venue="The Marquee · 2037 Gottingen St · Halifax" data-page="/valentines/"
+         data-ends="2027-02-14T02:00:00-04:00"
+         data-urgency="Rolling 4 deep? &lt;b&gt;Orders of 4+ get 10% off.&lt;/b&gt; Special guest announced soon.">
+        <img src="IMAGES/FEB13-VALENTINES-MARQUEE-HERO-FLYER.jpg" width="1672" height="941" loading="lazy"
+             alt="Bump & Grind presents: Valentine's Edition at The Marquee, 2037 Gottingen Street, Saturday February 13">
+      </a>
+      <button type="button" class="hero-arrow hero-arrow-prev" aria-label="Previous event flyer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button type="button" class="hero-arrow hero-arrow-next" aria-label="Next event flyer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
     </div>
 
     <div class="hero-actions">
       <a class="btn hero-ticket-btn" href="https://bump-grind-r-b-party.bloomtickets.ca/event/4303?track=E9-QHB-pOD0" data-ticket data-soon-label="Get tickets now" data-live-label="Get tickets now">Get tickets now</a>
       <a class="pill hero-event-link" id="countdownPill" href="/nye/" hidden></a>
-      <span class="pill" id="daysPill" data-label="to NYE" hidden></span>
+      <span class="pill" id="daysPill" hidden></span>
     </div>
     <p class="hero-urgency" id="heroUrgency"><b>Final tier on sale now: $80.</b> No door sales.</p>
   </div>
@@ -1352,12 +1366,51 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
   //          (ticket CTAs then fall back to scrolling to #events and show
   //           their data-soon-label text instead of data-live-label).
   //  - venue: location line shown in the hero pill; empty string hides it.
-  var NEXT_EVENT = {
+  //  - ends: when the event is over; the next event takes over after this.
+  //  - page / daysLabel: venue pill link and "X days to ..." chip text.
+  var EVENTS = [{
     name: "Bump & Grind Presents: New Year's Eve at Lot Six",
     date: '2026-12-31T21:00:00-04:00',
+    ends: '2027-01-01T02:00:00-04:00',
     ticketUrl: 'https://bump-grind-r-b-party.bloomtickets.ca/event/4303?track=E9-QHB-pOD0',
-    venue: 'Lot Six · 1685 Argyle St · Halifax'
-  };
+    venue: 'Lot Six · 1685 Argyle St · Halifax',
+    page: '/nye/',
+    daysLabel: 'to NYE',
+    isNye: true
+  }, {
+    name: "Bump & Grind Presents: R&B Valentine's at The Marquee",
+    date: '2027-02-13T21:00:00-04:00',
+    ends: '2027-02-14T02:00:00-04:00',
+    ticketUrl: 'https://bump-grind-r-b-party.bloomtickets.ca/event/6094',
+    venue: 'The Marquee · 2037 Gottingen St · Halifax',
+    page: '/valentines/',
+    daysLabel: "to Valentine's"
+  }];
+  var NOW = new Date();
+  var NEXT_EVENT = EVENTS.filter(function(e) { return new Date(e.ends) > NOW; })[0] || EVENTS[EVENTS.length - 1];
+
+  // Drop hero flyers for events that are over, so the next one leads.
+  (function pruneEndedSlides() {
+    var slides = document.querySelectorAll('#heroFlyer .hero-slide');
+    var left = [];
+    slides.forEach(function(sl, i) {
+      var end = sl.getAttribute('data-ends');
+      var isLast = i === slides.length - 1 && left.length === 0;  // never empty the hero
+      if (end && new Date(end) <= NOW && !isLast) sl.remove(); else left.push(sl);
+    });
+    if (left.length && !left.some(function(sl) { return sl.classList.contains('is-active'); })) {
+      left[0].classList.add('is-active');
+      var img = left[0].querySelector('img');
+      if (img) { img.loading = 'eager'; img.setAttribute('fetchpriority', 'high'); }
+    }
+    if (left.length < 2) document.querySelectorAll('#heroFlyer .hero-arrow').forEach(function(b) { b.hidden = true; });
+    var btn = document.querySelector('.hero-ticket-btn');
+    if (btn && left[0] && !left[0].hasAttribute('data-ticket')) {
+      btn.removeAttribute('data-ticket');
+      btn.setAttribute('href', left[0].getAttribute('href'));
+      btn.textContent = left[0].getAttribute('data-cta-label');
+    }
+  })();
 
   // Point every [data-ticket] CTA at NEXT_EVENT.ticketUrl when it exists,
   // otherwise fall back to the #events anchor and the "soon" label. Runs
@@ -1628,6 +1681,7 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
     if (!pill) return;
     if (NEXT_EVENT.venue) {
       pill.textContent = NEXT_EVENT.venue;
+      if (NEXT_EVENT.page) pill.setAttribute('href', NEXT_EVENT.page);
       pill.hidden = false;
     } else {
       pill.hidden = true;
@@ -1637,7 +1691,7 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
   // Hero NYE urgency line + days-to-go chip. Count comes from /nye-sales.js.
   (function nyeHero() {
     var s = window.NYE_SALES, line = document.getElementById('heroUrgency');
-    if (s && line) {
+    if (s && line && NEXT_EVENT.isNye) {
       var passLeft = Math.max(s.passes - s.sold, 0), left = Math.max(s.capacity - s.sold, 0);
       var pass = '<a href="/seasonpass">2027 Season Pass</a>';
       line.innerHTML = left === 0 ? 'Sold out. Thank you!'
@@ -1652,10 +1706,21 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
       var days = Math.round((new Date(start.getFullYear(), start.getMonth(), start.getDate()) -
                              new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
       if (days >= 0) {
-        chip.textContent = days === 0 ? 'Tonight' : days === 1 ? 'Tomorrow' : days + ' days ' + chip.getAttribute('data-label');
+        chip.textContent = days === 0 ? 'Tonight' : days === 1 ? 'Tomorrow' : days + ' days ' + NEXT_EVENT.daysLabel;
         chip.hidden = false;
       }
     }
+  })();
+
+  // Remember the lead event's urgency line; slides with data-urgency swap it.
+  var heroUrgency = document.getElementById('heroUrgency');
+  (function leadUrgency() {
+    var lead = document.querySelector('#heroFlyer .hero-slide.is-active');
+    if (heroUrgency && !NEXT_EVENT.isNye) {
+      var u = lead && lead.getAttribute('data-urgency');
+      if (u) heroUrgency.innerHTML = u; else heroUrgency.hidden = true;
+    }
+    if (heroUrgency) heroUrgency.setAttribute('data-lead', heroUrgency.innerHTML);
   })();
 
   // Hero flyer rotator — crossfades the flyers in #heroFlyer every few seconds
@@ -1679,7 +1744,11 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
       }
       if (pill && s.getAttribute('data-venue')) {
         pill.textContent = s.getAttribute('data-venue');
+        if (s.getAttribute('data-page')) pill.setAttribute('href', s.getAttribute('data-page'));
         pill.hidden = false;
+      }
+      if (heroUrgency) {
+        heroUrgency.innerHTML = s.getAttribute('data-urgency') || heroUrgency.getAttribute('data-lead');
       }
     }
     function start() {
