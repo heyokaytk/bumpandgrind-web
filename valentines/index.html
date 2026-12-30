@@ -60,7 +60,7 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
       "name": "Do I need a date?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not at all. Bring your boo, bring the group chat, or come solo. It's an R&B party first."
+        "text": "Not at all. Come as a couple, with your friends, or on your own. It's an R&B party first."
       }
     },
     {
@@ -100,8 +100,14 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
 </script>
 <style>
   .vd-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-  .vd-pills .pill { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.92); border: 1px solid rgba(255,255,255,0.3); }
-  .vd-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .vd-pills .pill {
+    display: inline-flex; align-items: center;
+    font-family: var(--sans); font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1;
+    padding: 9px 16px; border-radius: var(--radius-pill); white-space: nowrap;
+    background: rgba(255,255,255,0.1); color: var(--off-white); border: 1px solid rgba(255,255,255,0.3);
+  }
+  .vd-actions { margin-top: 26px; }
+  @media (max-width: 560px) { .vd-pills .pill { white-space: normal; } }
   .vd-wrap { max-width: 820px; }
   .vd-wrap p.copy { font-family: var(--body); font-weight: 300; font-size: 18px; line-height: 1.65; letter-spacing: normal; }
   .vd-wrap p.copy + p.copy { margin-top: 16px; }
@@ -212,20 +218,20 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
   </div>
 </nav>
 
-<section id="hero">
+<section id="hero" class="on-dark">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-tint" aria-hidden="true"></div>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-inner">
     <p class="eyebrow">Bump <span>&amp;</span> Grind Presents · Valentine's Edition</p>
     <h1 class="hero-giant">R&amp;B Valentine's<br>at The Marquee</h1>
-    <p class="hero-lede">Valentine's weekend, the way it should sound. A full night of love songs, slow jams and sing-alongs at The Marquee, dancing right into Valentine's Day at midnight. Bring your boo, or bring the whole group chat.</p>
+    <p class="hero-lede">Valentine's weekend, the way it should sound. A full night of love songs, slow jams and sing-alongs at The Marquee, dancing right into Valentine's Day at midnight. Come as a couple, roll with your friends, or fly solo.</p>
     <div class="vd-pills">
       <span class="pill">Saturday, February 13</span>
       <span class="pill">The Marquee · 2037 Gottingen St</span>
       <span class="pill">Tickets drop soon</span>
     </div>
-    <div class="vd-actions">
+    <div class="actions vd-actions">
       <a class="btn" href="#subscribe">Get first access</a>
       <a class="btn btn-ghost" href="#details">The details</a>
     </div>
@@ -261,7 +267,7 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
       </details>
       <details>
         <summary>Do I need a date?</summary>
-        <p>Not at all. Bring your boo, bring the group chat, or come solo. It's an R&amp;B party first.</p>
+        <p>Not at all. Come as a couple, with your friends, or on your own. It's an R&amp;B party first.</p>
       </details>
       <details>
         <summary>Can I buy tickets at the door?</summary>
