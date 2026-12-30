@@ -497,7 +497,7 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
   #prize-section { background: var(--dark); color: var(--off-white); }
   #prize-section .eyebrow { color: var(--blush); }
   #prize-section .section-title { color: var(--off-white); }
-  .prize-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .prize-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
   .prize-lede { font-family: var(--body); font-weight: 300; font-size: clamp(17px, 2vw, 19px); line-height: 1.6; }
   .prize-lede strong { font-weight: 600; color: var(--blush); }
   .prize-steps { list-style: none; margin: 22px 0 0; padding: 0; font-family: var(--body); font-weight: 300; font-size: 17px; line-height: 1.55; }
@@ -506,12 +506,12 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
   .prize-steps a { color: var(--off-white); text-underline-offset: 3px; }
   .prize-steps strong { font-weight: 600; }
   .prize-steps + .prize-steps { margin-top: 28px; }
-  .prize-logo { width: 100%; height: auto; border-radius: var(--radius-card); display: block; }
-  .prize-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
-  .prize-pics img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); display: block; }
-  .prize-pics .prize-tv { object-fit: contain; background: var(--white); padding: 8px; }
+  .prize-art { display: flex; flex-direction: column; gap: 14px; }
+  .prize-art img { width: 100%; height: auto; border-radius: var(--radius-card); display: block; }
+  .prize-art .prize-wide { aspect-ratio: 16 / 9; object-fit: cover; }
+  .prize-art .prize-7v { object-position: 50% 62%; }
   .prize-fine { font-family: var(--body); font-weight: 300; font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 26px; line-height: 1.5; max-width: 560px; }
-  @media (max-width: 880px) { .prize-grid { grid-template-columns: 1fr; } .prize-art { order: -1; max-width: 520px; } }
+  @media (max-width: 880px) { .prize-grid { grid-template-columns: 1fr; } .prize-art { order: -1; max-width: 560px; } }
 
   /* ── MIXES ── */
   #mixes-section { background: var(--blush-light); }
@@ -1010,11 +1010,9 @@ src="https://www.facebook.com/tr?id=1478717332720361&amp;ev=PageView&amp;noscrip
         <p class="prize-fine">No purchase necessary. Open to Nova Scotia residents 19+. One Instagram entry per person. Winner drawn at random on December 30, 2026 and must answer a skill-testing question. Odds depend on the number of entries. Not sponsored by or associated with Instagram.</p>
       </div>
       <div class="prize-art reveal">
-        <img class="prize-logo" src="/IMAGES/rnbkitchen-budthespud.jpg" alt="R&amp;B Kitchen and Bud the Spud" width="1206" height="326" loading="lazy">
-        <div class="prize-pics">
-          <img src="/IMAGES/prize-7virtues.jpg" alt="The 7 Virtues perfumes and gift set" width="720" height="900" loading="lazy">
-          <img class="prize-tv" src="/IMAGES/prize-roku-tv.jpg" alt="40-inch Roku TV with remote" width="500" height="500" loading="lazy">
-        </div>
+        <img src="/IMAGES/rnbkitchen-budthespud.jpg" alt="R&amp;B Kitchen and Bud the Spud" width="1206" height="326" loading="lazy">
+        <img class="prize-wide" src="/IMAGES/prize-roku-tv-wide.jpg" alt="40-inch Roku TV with remote" width="606" height="340" loading="lazy">
+        <img class="prize-wide prize-7v" src="/IMAGES/prize-7virtues.jpg" alt="The 7 Virtues perfumes and gift set" width="720" height="405" loading="lazy">
       </div>
     </div>
   </div>
